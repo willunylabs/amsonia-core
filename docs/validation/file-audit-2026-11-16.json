@@ -2069,7 +2069,7 @@
     "iteration": "Initial head 138453a passed Go, web, PostgreSQL/API contract, deployment-contract and archive/browser checks. Site failed on newly disclosed Astro advisories; the updated dependency passes audit and full site checks at 21a0934. CodeQL flagged incomplete HTML matching in the new test extractor. The final test explicitly reads the component’s single known repository script block rather than treating a regular expression as an HTML filter. Final acceptance uses the resulting head, not earlier green subsets."
   },
   "separate_checkout": {
-    "path": "/Users/will/Codes/amsonia-core",
+    "path": "amsonia-core",
     "branch": "codex/remove-platform-presentation",
     "status": "pre-existing staged changes preserved; excluded from the active baseline and release",
     "staged_paths": [
