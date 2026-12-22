@@ -182,9 +182,7 @@ npm --prefix web run dev
 Then open `http://127.0.0.1:3000` and sign in with the bootstrap administrator.
 
 For production upgrades and administrator recovery, see the
-[self-hosting runbook](docs/self-hosting.md). The
-[scaffold comparison](docs/scaffold-comparison.md) explains what Core provides
-and which features are intentionally left to the host application.
+[self-hosting runbook](docs/self-hosting.md).
 
 ## HTTP API
 
@@ -214,10 +212,8 @@ Contribution rules are in
 [CONTRIBUTING.md](CONTRIBUTING.md), and the security model/reporting process is
 in [SECURITY.md](SECURITY.md) and [docs/security-model.md](docs/security-model.md).
 
-The project positioning and proof-first launch material are maintained in
-[`docs/launch/launch-kit.md`](docs/launch/launch-kit.md). Contributions that
-add a reproducible example, negative security test, integration guide, or
-measured operational result are especially useful.
+We welcome reproducible examples, security regression tests, integration
+guides, and measured results from real deployments.
 
 ## Amsonia products
 

@@ -7,6 +7,10 @@ administration permissions. Multi-tenant deployments explicitly set
 `AMSONIA_TENANCY_MODE=multi`, then create tenants in the Console. See
 [organization setup and upgrades](getting-started.md#organization-model).
 
+The Console covers accounts, invitations, memberships, roles, sessions, and
+audit history. If you need billing, outbound email, or self-service password
+resets, implement them in the host application.
+
 ## Organization settings
 
 Open **Organization settings** beside the organization name, or use
@@ -299,19 +303,3 @@ signatures, role grants, or the tenant-boundary predicates. Its down migration
 restores the previous exception handling. Migration 000006's down migration removes
 the added fields and preview function; use matching older binaries only after
 restoring role grants as appropriate.
-
-## Scaffold comparison
-
-Reviewed against primary project documentation on 2026-11-03. These projects are
-workflow references; no source implementation was copied.
-
-| Reference | Relevant reference capability | Core completion |
-| --- | --- | --- |
-| [Gin Vue Admin](https://github.com/flipped-aurora/gin-vue-admin/blob/main/README-en.md) | User, role, API administration and searchable lists | Member lifecycle, role composition, scoped grants and searchable audit |
-| [Go Admin](https://github.com/go-admin-team/go-admin) | Administration starter with RBAC and tenant-oriented modules | Invitations, active memberships and explicit tenant isolation |
-| [Nunu](https://github.com/go-nunu/nunu) | Layered Go project foundation | HTTP/service/storage boundaries and tested workflows |
-
-Core's selected scope is accounts, invitations, members, roles/permissions,
-sessions, and audit. Menus, code generation, dictionaries, files, scheduling,
-billing, self-service password reset, and outbound email are outside the default
-console. System administrator recovery is available through the operator CLI.
