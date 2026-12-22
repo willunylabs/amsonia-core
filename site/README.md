@@ -1,16 +1,14 @@
 # Amsonia product site
 
-The Astro site in this directory is the canonical public product surface for
-Amsonia. It is deployed to `amsonia.dev`. The Next product page links to the
-separate public Amsonia Next demonstration after anonymous-access acceptance.
-The demo and commercial transactions run outside this indexable static site;
-the static build does not call them or depend on their runtime availability.
+This directory contains the Astro source for the Amsonia product pages.
+A Cloudflare Worker serves [amsonia.dev](https://amsonia.dev/). Publishing
+is handled separately. The AWS and Cloudflare Pages deployment workflows
+in this repository are retired and should stay disabled.
 
-The reviewed public demo destination lives in `config/public-links.json`, separate
-from runtime source and canonical-origin configuration. Keep this link restricted
-to the Next page, disclose its current preview limits, and reverify anonymous
-access and application permissions before changing it. No GitHub environment,
-workflow or hosting setting is needed to publish this public-link configuration.
+Only the Next page links to the public demo. Before changing the destination
+in [public-links.json](config/public-links.json), check anonymous access and
+permissions, then describe the preview limits on the page. The static build
+runs independently of the demo and checkout services.
 
 ## Shared Willuny visual system
 
@@ -24,10 +22,13 @@ Amsonia uses the same production visual language as `amsonia-web`:
 - the same button geometry, navigation density, content widths, focus states,
   and responsive breakpoints used by the Willuny company site.
 
-The product site may use a dark indigo technical panel to distinguish Amsonia
-from the company surface. It must not introduce an unrelated palette, logo,
-serif display system, or decorative theme. The old cream, forest, acid-green,
-and botanical-specimen presentation is retired.
+Use the shared palette, mark, and typography. A dark indigo panel can
+highlight technical content on the product site.
+
+The SVGs in `public/artwork/affinity-web-v1/` are Affinity exports.
+From `site/`, run `shasum -a 256 -c ARTWORK.sha256` to verify them against
+[the recorded checksums](ARTWORK.sha256). Use a new versioned directory
+when revising artwork.
 
 ## Information boundary
 
@@ -56,11 +57,7 @@ and internal links, and rejects broken routes. Keep the shared logo, Open Graph
 image, global tokens, header, and footer changes in the same pull request so the
 production system cannot drift between surfaces.
 
-Hashed build assets and the versioned logo use a one-year immutable cache
-policy on Pages. Stable filenames such as `og-amsonia.svg` revalidate so later
-releases can update them. Never overwrite a published versioned logo filename;
-increment it and update every HTML, favicon, and structured-data reference in
-the same pull request.
-
-`site/public/_headers` carries the matching Cloudflare Pages edge policy. Keep
-it aligned with the current origin security and immutable-asset contract.
+The [cache rules](public/_headers) give hashed assets and versioned logos a
+one-year immutable lifetime. For a logo change, publish a new filename and
+update the HTML, favicon, and structured data together. Stable filenames
+such as `og-amsonia.svg` must revalidate.
